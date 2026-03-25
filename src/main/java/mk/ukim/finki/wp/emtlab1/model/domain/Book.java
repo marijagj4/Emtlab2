@@ -1,4 +1,5 @@
 package mk.ukim.finki.wp.emtlab1.model.domain;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -13,7 +14,7 @@ import mk.ukim.finki.wp.emtlab1.model.domain.enums.BookState;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "books")
-public class Book extends BaseAuditableEntity{
+public class Book extends BaseAuditableEntity {
 
     private String name;
 
@@ -28,5 +29,7 @@ public class Book extends BaseAuditableEntity{
     private BookState state;
 
     private Integer availableCopies;
-}
 
+    @Column(nullable = false)
+    private Integer rentCount = 0; // 👈 ова нека биде НА КРАЈ
+}

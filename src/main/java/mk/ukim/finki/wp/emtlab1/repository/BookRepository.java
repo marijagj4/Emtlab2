@@ -12,6 +12,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface BookRepository extends JpaRepository<Book, Long> {
@@ -55,4 +56,5 @@ public interface BookRepository extends JpaRepository<Book, Long> {
         WHERE b.id = :id
     """)
     Optional<BookDetailsProjection> findDetailsById(@Param("id") Long id);
+    List<Book> findTop10ByOrderByRentCountDesc();
 }

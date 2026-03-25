@@ -10,6 +10,7 @@ import mk.ukim.finki.wp.emtlab1.model.dto.CreateBookDto;
 import mk.ukim.finki.wp.emtlab1.model.exception.BookNotAvailableException;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookDetailsProjection;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookSummaryProjection;
+import mk.ukim.finki.wp.emtlab1.model.projection.PopularAuthorProjection;
 import mk.ukim.finki.wp.emtlab1.repository.AuthorRepository;
 import mk.ukim.finki.wp.emtlab1.repository.BookRepository;
 import mk.ukim.finki.wp.emtlab1.service.domain.BookService;
@@ -50,6 +51,8 @@ public class BookServiceImpl implements BookService {
                     book.setAuthor(author);
                     book.setState(bookDto.state());
                     book.setAvailableCopies(bookDto.availableCopies());
+                    book.setRentCount(0);
+
                     return bookRepository.save(book);
                 });
     }
@@ -64,6 +67,7 @@ public class BookServiceImpl implements BookService {
                             book.setAuthor(author);
                             book.setState(bookDto.state());
                             book.setAvailableCopies(bookDto.availableCopies());
+
                             return bookRepository.save(book);
                         }));
     }
@@ -80,8 +84,11 @@ public class BookServiceImpl implements BookService {
                     if (book.getState() == BookState.BAD || book.getAvailableCopies() <= 0) {
                         throw new BookNotAvailableException(id);
                     }
+
                     book.setAvailableCopies(book.getAvailableCopies() - 1);
+                    book.setRentCount(book.getRentCount() + 1);
                     book.setUpdatedAt(LocalDateTime.now());
+
                     Book saved = bookRepository.save(book);
 
                     eventPublisher.publishEvent(new BookRentedEvent(this, saved));
@@ -113,5 +120,15 @@ public class BookServiceImpl implements BookService {
     @Override
     public Optional<Book> findByIdWithAuthorAndCountry(Long id) {
         return bookRepository.findByIdWithAuthorAndCountry(id);
+    }
+
+    @Override
+    public List<Book> findMostPopularBooks() {
+        return bookRepository.findTop10ByOrderByRentCountDesc();
+    }
+
+    @Override
+    public List<PopularAuthorProjection> findMostPopularAuthors() {
+        return authorRepository.findMostPopularAuthors();
     }
 }

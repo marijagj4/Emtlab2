@@ -8,6 +8,7 @@ import mk.ukim.finki.wp.emtlab1.model.dto.CreateBookDto;
 import mk.ukim.finki.wp.emtlab1.model.dto.DisplayBookDto;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookDetailsProjection;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookSummaryProjection;
+import mk.ukim.finki.wp.emtlab1.model.projection.PopularAuthorProjection;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -27,4 +28,7 @@ public interface BookApplicationService {
     Page<BookDetailsView> findAllFromView(Pageable pageable);
     List<BookCategoryStats> findCategoryStats();
     Page<ActivityLog> findActivityLog(Pageable pageable);
+
+    List<DisplayBookDto> findMostPopularBooks();
+    List<PopularAuthorProjection> findMostPopularAuthors();
 }

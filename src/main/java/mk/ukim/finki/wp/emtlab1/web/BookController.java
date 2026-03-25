@@ -13,6 +13,7 @@ import mk.ukim.finki.wp.emtlab1.model.dto.DisplayBookDto;
 import mk.ukim.finki.wp.emtlab1.model.exception.BookNotFoundException;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookDetailsProjection;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookSummaryProjection;
+import mk.ukim.finki.wp.emtlab1.model.projection.PopularAuthorProjection;
 import mk.ukim.finki.wp.emtlab1.service.application.BookApplicationService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -66,6 +67,18 @@ public class BookController {
         return bookApplicationService.rent(id)
                 .map(ResponseEntity::ok)
                 .orElseThrow(() -> new BookNotFoundException(id));
+    }
+
+    // 🔥 NEW — POPULAR BOOKS
+    @GetMapping("/popular")
+    public ResponseEntity<List<DisplayBookDto>> findMostPopularBooks() {
+        return ResponseEntity.ok(bookApplicationService.findMostPopularBooks());
+    }
+
+    // 🔥 NEW — POPULAR AUTHORS
+    @GetMapping("/popular-authors")
+    public ResponseEntity<List<PopularAuthorProjection>> findMostPopularAuthors() {
+        return ResponseEntity.ok(bookApplicationService.findMostPopularAuthors());
     }
 
     @GetMapping("/paged")

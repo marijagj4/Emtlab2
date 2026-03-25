@@ -12,6 +12,7 @@ import mk.ukim.finki.wp.emtlab1.model.dto.DisplayBookDto;
 import mk.ukim.finki.wp.emtlab1.model.exception.AuthorNotFoundException;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookDetailsProjection;
 import mk.ukim.finki.wp.emtlab1.model.projection.BookSummaryProjection;
+import mk.ukim.finki.wp.emtlab1.model.projection.PopularAuthorProjection;
 import mk.ukim.finki.wp.emtlab1.repository.ActivityLogRepository;
 import mk.ukim.finki.wp.emtlab1.repository.BookCategoryStatsRepository;
 import mk.ukim.finki.wp.emtlab1.repository.BookDetailsViewRepository;
@@ -94,6 +95,18 @@ public class BookApplicationServiceImpl implements BookApplicationService {
     @Override
     public List<BookCategoryStats> findCategoryStats() {
         return this.bookCategoryStatsRepository.findAll();
+    }
+    @Override
+    public List<DisplayBookDto> findMostPopularBooks() {
+        return bookService.findMostPopularBooks()
+                .stream()
+                .map(DisplayBookDto::from)
+                .toList();
+    }
+
+    @Override
+    public List<PopularAuthorProjection> findMostPopularAuthors() {
+        return bookService.findMostPopularAuthors();
     }
 
     @Override
